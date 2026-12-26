@@ -10,9 +10,6 @@
     (
       { config, pkgs, ... }:
       {
-        imports = [ inputs.umbriel.homeModules.default ];
-
-        programs.umbriel.enable = true;
         programs.noctalia.enable = true;
 
         home.packages = [ pkgs.adw-gtk3 ];

@@ -27,6 +27,9 @@
     ];
     auto-optimise-store = true;
     trusted-users = [ "@wheel" ];
+    # Prebuilt luciole.
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
   };
   nix.channel.enable = false;
   nixpkgs.config.allowUnfree = true;
@@ -45,12 +48,18 @@
   # Networking
   networking.hostName = hostname;
   networking.networkmanager.enable = true;
-  networking.firewall.enable = false;
+  networking.firewall.enable = true;
+  networking.firewall.checkReversePath = false; #TODO: Fully confirm needed
+
+  boot.tmp.useTmpfs = true;
 
   # Locale
   time.timeZone = "America/Chicago";
   i18n.defaultLocale = "en_US.UTF-8";
   services.xserver.xkb.layout = "us";
+
+  
+  hardware.opentabletdriver.enable = true;
 
   # Audio
   security.rtkit.enable = true;
@@ -141,18 +150,18 @@
     faugus-launcher
     git
 
+    imv
+
     btop
     iperf3
     pciutils
 
+    jq
+
+    wireguard-tools
+
     claude-code
     foot
-    (mpv.override {
-      scripts = with mpvScripts; [
-        modernz
-        thumbfast
-      ];
-    })
     tmux
     yazi
     eza

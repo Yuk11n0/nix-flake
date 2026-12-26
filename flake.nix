@@ -4,15 +4,14 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixcord.url = "github:4evy/nixcord";
-    luciole.url = "github:noctalia-dev/luciole";
+
+    # The cachix branch points at the latest commit with prebuilt binaries
+    # (cache set in common.nix). Don't make its nixpkgs follow ours: that
+    # changes the store path, so it'd be compiled locally.
+    luciole.url = "github:noctalia-dev/luciole/cachix";
 
     home-manager = {
       url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    umbriel = {
-      url = "github:noctalia-dev/umbriel";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
