@@ -1,0 +1,76 @@
+autoload -Uz colors && colors
+
+HISTFILE=~/.history_zsh
+HISTSIZE=1000
+SAVEHIST=1000
+
+PROMPT_EOL_MARK=''
+
+bindkey -e
+
+setopt appendhistory
+setopt hist_ignore_dups
+setopt hist_ignore_space
+setopt sharehistory
+setopt extendedglob
+setopt nomatch
+setopt PROMPT_SUBST
+unsetopt beep
+
+export GOPATH="$HOME/opt/go_modules/"
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin/scripts:$PATH"
+export PATH="$HOME/.local/share/gem/ruby/3.4.0/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
+export PATH="$HOME/opt/toolchains/oss-cad-suite/bin/:$PATH"
+export PATH="/etc/eselect/wine/bin:$PATH"
+
+export EDITOR=nvim
+
+autoload -Uz compinit && compinit
+
+#autoload -Uz compinit promptinit
+#compinit -C
+#promptinit;
+#prompt gentoo
+ 
+# zsh-autosuggestions and zsh-syntax-highlighting are loaded by NixOS (programs.zsh).
+
+alias ls='eza -lh --links --group-directories-first --icons=auto'
+alias ll='eza -alh --links --group-directories-first --icons=auto'
+alias ff="fzf --preview 'bat --style=numbers --color=always {}'"
+
+# True italics if supported
+ITALIC_ON=$'%{\e[3m%}'
+ITALIC_OFF=$'%{\e[23m%}'
+
+prompt_dir() {
+  local dir="${PWD/#$HOME/~}"
+  local parts=("${(s:/:)dir}")
+
+  if (( ${#parts[@]} > 2 )); then
+    dir="../${parts[-2]}/${parts[-1]}"
+  fi
+
+  print -n "%B%F{yellow}${dir}%f%b "
+}
+
+
+#F09B github cat
+#F308 docker
+#F418 branch
+
+autoload -Uz vcs_info
+zstyle ':vcs_info:git:*' formats $' \uF418 (%b)'
+precmd() { vcs_info }
+
+PROMPT='%n@%F{red}%m%f:%f$(prompt_dir)%f${vcs_info_msg_0_}%# '
+bindkey -s "^f" "tmux-sessionizer\n"
+
+#VIMIFY FZF
+export FZF_DEFAULT_OPTS='
+  --bind ctrl-j:down
+  --bind ctrl-k:up
+  --bind ctrl-d:preview-page-down
+  --bind ctrl-u:preview-page-up
+'
